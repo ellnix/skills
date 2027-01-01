@@ -46,11 +46,20 @@ Replace WRITE_LABEL_HERE and WRITE_NAME_HERE with the name and label.
 # How to handle secrets
 
 - Never store any secret in plaintext
-- Never dump the secret into your context
-  - This also means never running a command which echoes the secret into its output
-  - 
-  - Practically, this means you have to never use the key itself in the code you run, always interpolate it with bash or pipe it
-  - Be careful around `curl -v`, it may echo back a key you put into it. The same applies to other commands that have similar gotchas
+- Never write the key itself in the code you run, and never let the shell expand it into an external
+command's arguments (`curl -H "Bearer $KEY"`, `curl -H "Bearer $(secret-tool ...)"`), since other processes can
+read those. Use the first of these that the command supports:
+  1. Process substitution (bash/zsh), which also works for several secrets at once:
+     ```bash
+     curl -sS \
+       -H @<(printf 'Authorization: Bearer %s\n' "$(secret-tool lookup scope agents name NAME_A)") \
+       -H @<(printf 'X-Other: %s\n' "$(secret-tool lookup scope agents name NAME_B)") \
+       https://api.example.com/
+     ```
+     The same rule applies inside `<(...)`: `printf` is fine because it is a shell builtin.
+  2. Stdin: `secret-tool lookup scope agents name NAME | some-command --password-stdin`
+  3. An environment variable, if the command reads it by itself: `GH_TOKEN=$(secret-tool lookup scope agents name NAME) gh ...`. Set it for that one command only. Never `export` it, and never put `env` or `sudo` before the assignment, as this would cause the expanded value to show in `ps`.
+- Be careful around `curl -v`, it may echo back a key you put into it. The same applies to other commands that have similar gotchas
 - Never pass the secret on to a service that the secret is not explicitly inteded for
   - For example: don't attempt to authenticate Github with a Gitlab key
 - Never put a secret in the user's clipboard
