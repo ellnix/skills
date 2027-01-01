@@ -30,12 +30,21 @@ specification_files.each do |file|
 
   if expires_at < DateTime.now
     parent_dir = File.expand_path(File.join(file, '..'))
+    marker = File.read(file)
     FileUtils.rm_rf(parent_dir)
-    pruned << parent_dir
+
+    # `rm_rf` ignores errors, e.g. from read-only subdirectories
+    if File.exist?(parent_dir)
+      # Put the marker back, otherwise later runs would not find the leftovers
+      File.write(file, marker) unless File.exist?(file)
+      warn "Could not fully delete #{parent_dir}, check its permissions"
+    else
+      pruned << parent_dir
+    end
   end
 end
 
 puts "Pruned #{pruned.size} agent temporary dirs."
 pruned.each do |pruned_dir|
-  warn pruned_dir
+  warn "Successfully pruned: #{pruned_dir}"
 end
