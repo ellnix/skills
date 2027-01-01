@@ -24,6 +24,7 @@ full_dir_name = "#{SecureRandom.hex(3)}-#{safe_name}"
 temp_dir = File.join(Dir.home, 'temp', full_dir_name)
 
 FileUtils.mkdir_p(temp_dir)
+FileUtils.chmod(0700, temp_dir)
 
 expiration_timestamp = (DateTime.now + days_until_expiration).iso8601
 toml = "expires = '#{expiration_timestamp}'"
