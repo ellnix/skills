@@ -18,7 +18,7 @@ The intent is to give you secure scoped access to various services.
 All secrets that you may use have attribute `scope` set to `agents`. Therefore you may run:
 
 ```bash
-(secret-tool search --all scope agents | rg label) 2>&1
+secret-tool search --all scope agents 2>&1 | rg '^(label|attribute\.(\w+)) = .*$'
 ```
 
 Please be mindful, `secret-tool search` will dump the secret as well under a `secret` key, so you have to work around it to exclude the secret from the output (hence `rg label` to only take the label from stdout, attributes come through stderr).
@@ -31,7 +31,7 @@ The `name` secret-tool attribute can be used as an identifier for each secret.
 secret-tool lookup scope agents name $THE_SECRET_YOU_NEED
 ```
 
-Replace $THE_SECRET_YOU_NEED with the secret from the list earlier
+Replace $THE_SECRET_YOU_NEED with the secret from the list earlier. Make sure you are piping this output to something, never let it leak into your context. See the "How to handle secrets" section.
 
 # Adding to stored secrets
 
