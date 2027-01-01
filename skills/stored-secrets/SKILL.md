@@ -11,7 +11,7 @@ description: >
 
 The secret store is part of the system store scoped to agents, such as yourself.
 
-The intent is to give you secure scoped access to various services.
+The intent is to give you secure scoped access to various services. NEVER query secrets without `scope` set to `agents`.
 
 # How to list secrets
 
@@ -35,13 +35,13 @@ Replace $THE_SECRET_YOU_NEED with the secret from the list earlier. Make sure yo
 
 # Adding to stored secrets
 
-It's not your responsibility to add secrets to the store. If you need a specific secret to the user, use this store as the medium of sharing. Give the user the command you want them to run to paste the secret into.
+It's not your responsibility to add secrets to the store. If you need a specific secret from the user, use this store as the medium of sharing. Give the user the `secret-tool` command which will prompt them to provide the secret securely.
 
 ```bash
 secret-tool store --label "WRITE_LABEL_HERE" scope agents name WRITE_NAME_HERE
 ```
 
-Replace WRITE_LABEL_HERE and WRITE_NAME_HERE with the name and label.
+Replace WRITE_LABEL_HERE and WRITE_NAME_HERE with the label and name, respectively.
 
 # How to handle secrets
 
@@ -61,14 +61,14 @@ read those. Use the first of these that the command supports:
   2. Stdin: `secret-tool lookup scope agents name NAME | some-command --password-stdin`
   3. An environment variable, if the command reads it by itself: `GH_TOKEN=$(secret-tool lookup scope agents name NAME) gh ...`. Set it for that one command only. Never `export` it, and never put `env` or `sudo` before the assignment, as this would cause the expanded value to show in `ps`.
 - Be careful around `curl -v`, it may echo back a key you put into it. The same applies to other commands that have similar gotchas
-- Never pass the secret on to a service that the secret is not explicitly inteded for
+- Never pass the secret on to a service that the secret is not explicitly intended for
   - For example: don't attempt to authenticate Github with a Gitlab key
 - Never put a secret in the user's clipboard
   - If the user insists they need it, give them a command that outputs the secret, so that they can run it in a separate terminal session outside of your context
 
 # What to do if a secret is leaked
 
-Inform the user immediately. Tell them which secret is leaked and how severe the leak was. Most keys can be rotated, so it's typically not a time for panic.
+Inform the user immediately. Tell them which secret is leaked and how severe the leak was (where the secret went). Do not repeat the secret itself (that would go against the "don't put the secret in your context" rule).
 
-A responsible user of this system will make sure to only include rotatable secrets in your secret store.
+Most keys can be rotated, so it's typically not a time for panic. A responsible user of this system will make sure to only include rotatable secrets in your secret store.
 
