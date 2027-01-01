@@ -13,7 +13,7 @@ if name == nil
   exit 10
 end
 
-if days_until_expiration == nil || days_until_expiration <= 0
+if days_until_expiration <= 0
   warn "Expected the second positional argument: `days_until_expiration` to be numeric and greater than 0"
   exit 11
 end

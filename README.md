@@ -10,5 +10,5 @@ A short skill to instruct the agent how to work with their own scoped slice of t
 
 ### `durable-temp-files`
 
-A skill that instructs agents to keep their temp files outside of `/tmp` so they survive reboots. Also covers how to organize along with a pruning script. 
+A skill that instructs agents to keep their temp files outside of `/tmp` so they survive reboots. Also covers how to organize along with a pruning script.
 
