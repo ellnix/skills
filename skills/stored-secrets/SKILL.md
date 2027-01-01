@@ -46,6 +46,7 @@ Replace WRITE_LABEL_HERE and WRITE_NAME_HERE with the name and label.
 # How to handle secrets
 
 - Never store any secret in plaintext
+- Never put the secret into your context
 - Never write the key itself in the code you run, and never let the shell expand it into an external
 command's arguments (`curl -H "Bearer $KEY"`, `curl -H "Bearer $(secret-tool ...)"`), since other processes can
 read those. Use the first of these that the command supports:
