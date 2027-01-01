@@ -20,9 +20,13 @@ puts "Found #{specification_files.size} agent temporary dirs."
 pruned = []
 
 specification_files.each do |file|
-  metadata = Tomlrb::load_file(file)
-
-  expires_at = metadata['expires'] && DateTime.parse(metadata['expires'])
+  begin
+    # `to_s` because an unquoted TOML datetime is not parsed as a string
+    expires_at = DateTime.parse(Tomlrb.load_file(file).fetch('expires').to_s)
+  rescue StandardError => e
+    warn "Skipped #{file}, could not read its expiration date: #{e.message}"
+    next
+  end
 
   if expires_at < DateTime.now
     parent_dir = File.expand_path(File.join(file, '..'))
