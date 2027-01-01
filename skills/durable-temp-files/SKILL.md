@@ -14,9 +14,9 @@ Temp files in this system are created in temporary directories that you provisio
 
 You have two scripts available inside this very skill in the `scripts/` subdir:
 
-1. `provision_temp_dir.rb`
+1. `provision-temp-dir.rb`
    Accepts two positional arguments: `name` and `days_until_expiration`, in that order. Creates the temporary directory and echoes its path back to you along with additional information.
-2. `prune_temp_dirs.rb`
-   Deletes all expired temp dirs. Does not run on a timer, relies on you seeing this and running it. Always run it before `provision_temp_dir.rb`. Essentially it's triggered lazily.
+2. `prune-temp-dirs.rb`
+   Deletes all expired temp dirs. Does not run on a timer, relies on you seeing this and running it. Always run it before `provision-temp-dir.rb`. Essentially it's triggered lazily.
 
 The process is very simple. Prune temp dirs. Create a new temp dir with a name of your choosing. The temp dir is yours: do what you like with it.
