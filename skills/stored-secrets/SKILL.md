@@ -2,7 +2,7 @@
 name: stored-secrets
 description: >
     How to list and securely use secrets such as API keys.
-    Uses the system's own `secret-tool` to manage secrets. 
+    Uses the system's own `secret-tool` to manage secrets.
     Use this anytime you need a key that is not provided
     to you by the user.
 ---
@@ -21,7 +21,7 @@ All secrets that you may use have attribute `scope` set to `agents`. Therefore y
 secret-tool search --all scope agents 2>&1 | rg '^(label|attribute\.(.+)) = .*$'
 ```
 
-Please be mindful, `secret-tool search` will dump the secret as well under a `secret` key, so you have to work around it to exclude the secret from the output (hence  the `rg` whitelist in the example above).
+Please be mindful, `secret-tool search` will dump the secret as well under a `secret` key, so you have to work around it to exclude the secret from the output (hence the `rg` whitelist in the example above).
 
 The `name` secret-tool attribute can be used as an identifier for each secret.
 
@@ -31,7 +31,7 @@ The `name` secret-tool attribute can be used as an identifier for each secret.
 secret-tool lookup scope agents name $THE_SECRET_YOU_NEED
 ```
 
-Replace $THE_SECRET_YOU_NEED with the secret from the list earlier. Make sure you are piping this output to something, never let it leak into your context. See the "How to handle secrets" section.
+Replace $THE_SECRET_YOU_NEED with the secret from the list earlier. Make sure you are piping this output to something that does not parrot it back, never let it leak into your context. See the "How to handle secrets" section.
 
 # Adding to stored secrets
 
