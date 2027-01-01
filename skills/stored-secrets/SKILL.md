@@ -21,7 +21,7 @@ All secrets that you may use have attribute `scope` set to `agents`. Therefore y
 secret-tool search --all scope agents 2>&1 | rg '^(label|attribute\.(.+)) = .*$'
 ```
 
-Please be mindful, `secret-tool search` will dump the secret as well under a `secret` key, so you have to work around it to exclude the secret from the output (hence `rg label` to only take the label from stdout, attributes come through stderr).
+Please be mindful, `secret-tool search` will dump the secret as well under a `secret` key, so you have to work around it to exclude the secret from the output (hence  the `rg` whitelist in the example above).
 
 The `name` secret-tool attribute can be used as an identifier for each secret.
 
