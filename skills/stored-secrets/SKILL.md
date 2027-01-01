@@ -9,7 +9,7 @@ description: >
 
 # The secret store
 
-The secret store is a `pass` database of secrets sanctioned for use by AI agents, such as yourself.
+The secret store is part of the system store scoped to agents, such as yourself.
 
 The intent is to give you secure scoped access to various services.
 
