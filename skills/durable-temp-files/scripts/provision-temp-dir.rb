@@ -17,7 +17,8 @@ if days_until_expiration == nil || days_until_expiration <= 0
   exit 11
 end
 
-full_dir_name = "#{SecureRandom.hex(3)}-#{name}"
+safe_name = name.gsub(/[^\w.-]+/, '-')
+full_dir_name = "#{SecureRandom.hex(3)}-#{safe_name}"
 
 
 temp_dir = File.join(Dir.home, 'temp', full_dir_name)
