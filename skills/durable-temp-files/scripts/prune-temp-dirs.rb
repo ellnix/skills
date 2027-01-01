@@ -2,18 +2,13 @@
 
 require 'fileutils'
 require 'date'
-
-require 'bundler/inline'
-
-gemfile do
-  gem 'tomlrb', '>= 3.0'
-end
+require 'json'
 
 temp_dir = File.join(Dir.home, 'temp')
 
 FileUtils.mkdir_p(temp_dir)
 
-specification_files = Dir.glob("#{temp_dir}/*/.temp_agent_dir.toml")
+specification_files = Dir.glob("#{temp_dir}/*/.temp_agent_dir.json")
 
 puts "Found #{specification_files.size} agent temporary dirs."
 
@@ -21,8 +16,7 @@ pruned = []
 
 specification_files.each do |file|
   begin
-    # `to_s` because an unquoted TOML datetime is not parsed as a string
-    expires_at = DateTime.parse(Tomlrb.load_file(file).fetch('expires').to_s)
+    expires_at = DateTime.parse(JSON.parse(File.read(file)).fetch('expires'))
   rescue StandardError => e
     warn "Skipped #{file}, could not read its expiration date: #{e.message}"
     next

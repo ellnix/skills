@@ -2,6 +2,7 @@
 
 require 'fileutils'
 require 'date'
+require 'json'
 require 'securerandom'
 
 name = ARGV[0]
@@ -27,12 +28,12 @@ FileUtils.mkdir_p(temp_dir)
 FileUtils.chmod(0700, temp_dir)
 
 expiration_timestamp = (DateTime.now + days_until_expiration).iso8601
-toml = "expires = '#{expiration_timestamp}'"
+metadata = JSON.pretty_generate({ expires: expiration_timestamp })
 
-File.write(File.join(temp_dir, '.temp_agent_dir.toml'), toml)
+File.write(File.join(temp_dir, '.temp_agent_dir.json'), metadata)
 
 puts "Created temporary directory at #{File.expand_path(temp_dir)}"
 puts "Expires on #{expiration_timestamp}"
-puts "You may add additional metadata alongside the expiration or edit the expiration date directly in the .temp_agent_dir.toml file inside the directory"
+puts "You may add additional metadata alongside the expiration or edit the expiration date directly in the .temp_agent_dir.json file inside the directory"
 puts "No state exists outside of the directory, to prune it early simply delete it"
 
